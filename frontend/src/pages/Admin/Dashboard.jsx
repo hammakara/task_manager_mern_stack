@@ -1,7 +1,7 @@
-import React from 'react'
+import React from "react";
 
 const Dashboard = () => {
-  return <div>Dashboard</div>;
-}
+  return <h2>Admin Dashboard</h2>;
+};
 
-export default Dashboard
+export default Dashboard;

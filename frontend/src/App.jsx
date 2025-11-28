@@ -1,4 +1,4 @@
-import React from "react";
+// src/App.jsx
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Login from "./pages/Auth/Login";
 import Signup from "./pages/Auth/Signup";
@@ -10,30 +10,33 @@ import ManageUser from "./pages/Admin/ManageUser";
 import UserDashboard from "./pages/User/UserDashboard";
 import MyTask from "./pages/User/MyTask";
 import ViewTaskDetail from "./pages/User/ViewTaskDetail";
+import UserProvider from "./context/userContext";
 
 export default function App() {
   return (
-    <div>
+    <UserProvider>
       <Router>
         <Routes>
+          {/* Public Routes */}
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
 
-          {/* admin routes */}
-          <Route element={<PrivateRoute allowedRoled={["admin"]} />}>
+          {/* Admin Routes */}
+          <Route element={<PrivateRoute allowedRoles={["admin"]} />}>
             <Route path="/admin/dashboard" element={<Dashboard />} />
             <Route path="/admin/tasks" element={<ManageTask />} />
             <Route path="/admin/create-task" element={<CreateTask />} />
             <Route path="/admin/users" element={<ManageUser />} />
           </Route>
-          {/* user routes */}
-          <Route element={<PrivateRoute allowedRoled={["member"]} />}>
+
+          {/* User Routes */}
+          <Route element={<PrivateRoute allowedRoles={["member"]} />}>
             <Route path="/user/dashboard" element={<UserDashboard />} />
             <Route path="/user/tasks" element={<MyTask />} />
             <Route path="/user/task-detail/:id" element={<ViewTaskDetail />} />
           </Route>
         </Routes>
       </Router>
-    </div>
+    </UserProvider>
   );
 }

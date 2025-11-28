@@ -1,6 +1,6 @@
 import React from 'react'
 
-const PrivateRoute = ({allowedRoles}) => {
+const PrivateRoute = ({allowedRoles,chirldren}) => {
   return <div>PrivateRoute</div>;
 }
 
